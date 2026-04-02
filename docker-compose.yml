@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: em_backend
+    restart: always
+    networks:
+      - em_network
+
+  nginx:
+    build: ./nginx
+    container_name: em_nginx
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - em_network
+
+networks:
+  em_network:
+    driver: bridge
